@@ -1,0 +1,479 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+            position: relative;
+        }
+
+        #canvas3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 60px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff6b9d, #c06c84, #f67280, #ffa8a8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 3s ease-in-out infinite;
+            text-shadow: 0 0 40px rgba(255, 107, 157, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #ffa8a8;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            animation: float 4s ease-in-out infinite;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards 0.5s;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 400px;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .item-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gallery-item:nth-child(1) .item-bg {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .gallery-item:nth-child(2) .item-bg {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .gallery-item:nth-child(3) .item-bg {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .gallery-item:nth-child(4) .item-bg {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .gallery-item:nth-child(5) .item-bg {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .gallery-item:nth-child(6) .item-bg {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .item-content {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .item-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+
+        .item-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .item-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .love-message {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-message::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        .love-message-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .love-message h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b9d, #ffa8a8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .love-message p {
+            font-size: 1.4em;
+            line-height: 2;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .heart-big {
+            font-size: 4em;
+            text-align: center;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.8));
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: particle-float 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 107, 157, 1)); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .subtitle { font-size: 1.1em; }
+            .gallery { grid-template-columns: 1fr; }
+            .love-message { padding: 40px 30px; }
+            .love-message h2 { font-size: 2em; }
+            .love-message p { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas3d"></canvas>
+    <div class="particles" id="particles"></div>
+
+    <div class="content">
+        <div class="hero">
+            <h1>✨ Para ti, mi amorcito ✨</h1>
+            <p class="subtitle">Te amo mucho</p>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <div class="item-bg"></div>
+                <div class="item-content">
+                    <div class="item-icon">🌹</div>
+                    <h3 class="item-title">Tu Sonrisa</h3>
+                    <p class="item-text">Me encanta como te ríes. Cuando sonríes, todo mi mundo se ilumina y no puedo evitar sonreír también.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-bg"></div>
+                <div class="item-content">
+                    <div class="item-icon">💫</div>
+                    <h3 class="item-title">Tus Abrazos</h3>
+                    <p class="item-text">No hay lugar donde me sienta más seguro y feliz que entre tus brazos. Ahí siento que todo está bien.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-bg"></div>
+                <div class="item-content">
+                    <div class="item-icon">🎵</div>
+                    <h3 class="item-title">Tus Mensajes</h3>
+                    <p class="item-text">Me derrito cada vez que me escribes. Tus mensajes son lo mejor de mi día, me haces sentir tan especial.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-bg"></div>
+                <div class="item-content">
+                    <div class="item-icon">🌙</div>
+                    <h3 class="item-title">Nuestros Momentos</h3>
+                    <p class="item-text">Cada segundo contigo es mágico. Me encanta hacer planes juntos y crear recuerdos que guardaré por siempre.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-bg"></div>
+                <div class="item-content">
+                    <div class="item-icon">🦋</div>
+                    <h3 class="item-title">Como Me Haces Sentir</h3>
+                    <p class="item-text">Contigo me siento yo mismo. Me haces sentir amado, valorado y feliz. Gracias por ser como eres.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-bg"></div>
+                <div class="item-content">
+                    <div class="item-icon">🌺</div>
+                    <h3 class="item-title">Mi Futuro Contigo</h3>
+                    <p class="item-text">No puedo imaginar mi vida sin ti. Quiero vivir mil aventuras a tu lado y hacerte feliz cada día.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="love-message">
+            <div class="love-message-content">
+                <h2>Mi Carta Para Ti</h2>
+                <p>No hay palabras suficientes para expresar lo que significas para mí.</p>
+                <p>Eres mi todo, mi razón de sonreír cada día, mi inspiración y mi felicidad.</p>
+                <p>Gracias por existir, por ser parte de mi vida y por llenarla de tanto amor.</p>
+                <div class="heart-big">❤️</div>
+                <p style="font-size: 2em; margin-top: 20px;">TE AMO CON TODO MI SER</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Escena 3D con Three.js
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        // Crear geometría de corazón
+        function createHeartShape() {
+            const shape = new THREE.Shape();
+            shape.moveTo(0, 0);
+            shape.bezierCurveTo(0, -0.3, -0.6, -0.3, -0.6, 0);
+            shape.bezierCurveTo(-0.6, 0.3, 0, 0.6, 0, 1);
+            shape.bezierCurveTo(0, 0.6, 0.6, 0.3, 0.6, 0);
+            shape.bezierCurveTo(0.6, -0.3, 0, -0.3, 0, 0);
+            return shape;
+        }
+
+        // Crear múltiples corazones 3D
+        const hearts = [];
+        for(let i = 0; i < 15; i++) {
+            const heartShape = createHeartShape();
+            const geometry = new THREE.ExtrudeGeometry(heartShape, {
+                depth: 0.3,
+                bevelEnabled: true,
+                bevelThickness: 0.1,
+                bevelSize: 0.1,
+                bevelSegments: 3
+            });
+            
+            const material = new THREE.MeshPhongMaterial({ 
+                color: new THREE.Color().setHSL(Math.random() * 0.1 + 0.9, 1, 0.6),
+                emissive: new THREE.Color().setHSL(Math.random() * 0.1 + 0.9, 1, 0.3),
+                shininess: 100,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const heart = new THREE.Mesh(geometry, material);
+            heart.position.set(
+                (Math.random() - 0.5) * 20,
+                (Math.random() - 0.5) * 20,
+                (Math.random() - 0.5) * 20
+            );
+            heart.rotation.set(
+                Math.random() * Math.PI,
+                Math.random() * Math.PI,
+                Math.random() * Math.PI
+            );
+            heart.scale.set(0.5, 0.5, 0.5);
+            
+            hearts.push({
+                mesh: heart,
+                rotationSpeed: { x: Math.random() * 0.02, y: Math.random() * 0.02, z: Math.random() * 0.02 }
+            });
+            scene.add(heart);
+        }
+
+        // Iluminación
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0xff6b9d, 2, 100);
+        pointLight1.position.set(10, 10, 10);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0xffa8a8, 2, 100);
+        pointLight2.position.set(-10, -10, -10);
+        scene.add(pointLight2);
+
+        camera.position.z = 15;
+
+        // Animación
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            hearts.forEach(({ mesh, rotationSpeed }) => {
+                mesh.rotation.x += rotationSpeed.x;
+                mesh.rotation.y += rotationSpeed.y;
+                mesh.rotation.z += rotationSpeed.z;
+            });
+
+            camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+            camera.position.y += (mouseY * 2 - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            pointLight1.position.x = Math.sin(Date.now() * 0.001) * 10;
+            pointLight1.position.y = Math.cos(Date.now() * 0.001) * 10;
+            
+            pointLight2.position.x = Math.cos(Date.now() * 0.001) * 10;
+            pointLight2.position.y = Math.sin(Date.now() * 0.001) * 10;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Partículas flotantes
+        const particlesContainer = document.getElementById('particles');
+        for(let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Responsive
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
